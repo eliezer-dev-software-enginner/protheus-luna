@@ -34,7 +34,7 @@ No editor de campos do Configurador, abra a aba **Informações**. Preencha **T�
 | Desc. Inglês | `M->X3_DESCENG` |
 | Help | `M->X3_HELP` |
 
-A origem é `M->X3_TITULO`. Os títulos em espanhol e inglês são limitados a 11 caracteres, sem completar o limite de 12 do Configurador. Descrições e Help respeitam seus próprios limites; o título português digitado não é modificado. Apagar ou alterar o título atualiza os seis destinos, substituindo o conteúdo anterior. Espaços finais são removidos antes da cópia.
+A origem é `M->X3_TITULO`. Os títulos em espanhol e inglês são limitados a 11 caracteres, sem completar o limite de 12 do Configurador. Descrições e Help respeitam seus próprios limites; na colagem, o título português também é limitado a 11 caracteres depois de preservar o texto completo para descrições e Help. Apagar ou alterar o título atualiza os seis destinos, substituindo o conteúdo anterior. Espaços finais são removidos antes da cópia.
 
 Você pode editar os destinos individualmente depois. Eles não acionam cópias. Entrar e sair do título sem mudar seu valor preserva esses ajustes. Abrir a janela não provoca preenchimento.
 
@@ -49,3 +49,11 @@ A extensão não clica em **Salvar**. Revise e confirme a edição normalmente.
 - Todos os seis destinos precisam estar visíveis, habilitados e editáveis. Se algum faltar, o preenchimento não começa.
 - A extensão foi configurada para `https://dgbtecnologia219060.protheus.cloudtotvs.com.br/webapp/*`, incluindo a porta 10753. Outros hosts exigem ajuste do manifesto.
 - Mudanças nos componentes do WebApp podem exigir atualização dos seletores; consulte implementação e testes.
+
+## Colar textos maiores que o título (1.1.2)
+
+Com Sim ativado, cole o texto original no título português. A colagem é interceptada antes da limitação do WebApp. A ordem é: descrições português/espanhol/inglês, Help, títulos espanhol/inglês/português. Descrições respeitam o limite declarado; Help recebe o texto completo, conforme seu limite se houver. Todos os títulos recebem até 11 caracteres.
+
+O tratamento respeita a seleção atual: substituir todo o título ou inserir um trecho no cursor produz o texto completo correspondente antes de encurtar os títulos. Com Não, a extensão não intercepta a colagem.
+
+Após atualizar, recarregue a extensão e reabra o WebApp sem descartar edições pendentes. Cole novamente o original; texto que já havia sido perdido não é recuperável pela extensão.

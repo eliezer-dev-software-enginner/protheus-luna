@@ -49,3 +49,9 @@ O usuário confirmou que o preenchimento original funciona no WebApp real. Após
 O cenário local agora simula componentes que avançam o foco e limpam o próximo campo quando recebem change ou entrada convencional no limite. Foram adicionadas verificações de ausência desse avanço durante a cópia, preservação do foco e atualização dos seis valores (títulos com 11 caracteres, descrições com o texto completo da origem).
 
 Resultado: 15 testes de preenchimento e 7 testes de preferência aprovados. Essa simulação cobre o risco dos eventos sintéticos, mas não confirma o comportamento exato do componente TOTVS. O WebApp estava na tela de parâmetros iniciais durante a correção; falta repetir o caso do usuário na extensão instalada, com título português de 12 caracteres e Tab, verificando os valores também após salvar quando desejado.
+
+## Colagem e preservação do original — 1.1.2
+
+23 testes de preenchimento aprovados e 7 de preferências aprovados. Os oito casos novos cobrem: interceptação antes do corte; preservação de Situação do patrimônio nas descrições e Help; três títulos com 11 caracteres; ordem de escrita das descrições/Help antes dos títulos; foco mantido; Tab sem reaplicar o título curto; Help com texto maior que 25 e descrições limitadas; colagem parcial respeitando seleção.
+
+A preferência Não também é verificada bloqueando o tratamento de paste. A reprodução é local com componentes simulados; repetir o caso no WebApp instalado continua necessário. Não houve gravação no Configurador real durante essa validação.

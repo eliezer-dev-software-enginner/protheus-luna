@@ -43,9 +43,9 @@ function content(store) {
     chrome: {storage: store}, console: {warn() {}},
     document: {addEventListener: (key, fn) => events[key] = fn}
   });
-  return () => {
+  return (eventName = 'change') => {
     let inspected = false;
-    events.change({composedPath() {inspected = true; return [];}});
+    events[eventName]({cancelable: true, clipboardData: {getData: () => 'texto'}, composedPath() {inspected = true; return [];}});
     return inspected;
   };
 }
@@ -76,8 +76,10 @@ test('mudança no painel ativa/desativa scripts já carregados', async () => {
   assert.equal(active(), true);
   await ui.change(false);
   assert.equal(active(), false);
+  assert.equal(active('paste'), false);
   await ui.change(true);
   assert.equal(active(), true);
+  assert.equal(active('paste'), true);
 });
 test('página nova respeita Não previamente salvo', async () => {
   const active = content(storage({autoFillEnabled: false}));

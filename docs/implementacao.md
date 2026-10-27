@@ -40,3 +40,11 @@ A cópia não é uma transação: a verificação inicial impede iniciar com des
 Sem valor salvo, autoFillEnabled vale true. O content script aguarda a leitura inicial antes de copiar e escuta chrome.storage.onChanged para aplicar alterações na mesma sessão e em outras abas. Uma revisão local impede que uma leitura inicial atrasada sobrescreva uma mudança mais recente. Em falha de leitura, a automação permanece desativada nessa página.
 
 O painel bloqueia a checkbox durante leitura/gravação. Ao salvar, apresenta Sim/Não; se a gravação falha, restaura o valor anterior e informa o erro. Em falha de leitura, permanece bloqueado e pede reabertura. No teste HTML fora de uma extensão, content.js mantém a automação ativa quando a API de armazenamento não existe.
+
+## Captura da colagem — 1.1.2
+
+O listener paste, em captura no documento, usa apenas clipboardData fornecido por esse evento; não solicita leitura geral do clipboard. Antes de impedir a colagem normal, verifica a preferência, origem, escopo, visibilidade e disponibilidade de todos os destinos. Fora desse caso, não interfere.
+
+A seleção do input e o texto colado formam a string completa. preventDefault e stopImmediatePropagation impedem o tratamento original daquela colagem no WebApp. Cancela uma cópia pendente e preenche os destinos em ordem: três descrições, Help e dois títulos traduzidos. Atualiza por último o título português, também com teto de 11. Notifica por input de substituição, sem change artificial e sem chamar focus().
+
+O WeakMap guarda o valor curto efetivamente escrito na origem. Assim, change/focusout após colar não confunde o título curto com uma edição nova nem sobrescreve as descrições completas. O cursor é ajustado dentro do título sem transferir foco. Não há armazenamento persistente do texto original; só a preferência booleana é persistida.
