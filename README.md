@@ -3,7 +3,7 @@
 Extensão para Chrome/Edge que replica textos na aba **Informações** do editor de campos do Configurador TOTVS.
 
 - O gatilho e **Tít. Português**. Ao preencher e sair com Tab ou clique, copia o texto para **Tít. Espanhol**, **Tít. Inglês**, **Desc. Português**, **Desc. Espanhol**, **Desc. Inglês** e **Help**.
-- Copia o mesmo texto, sem traducao, respeitando o limite de cada campo. Alterar ou apagar o titulo portugues atualiza todos esses destinos.
+- Copia o mesmo texto, sem traducao, limitando os títulos copiados a 11 caracteres e respeitando o limite dos demais campos. Alterar ou apagar o titulo portugues atualiza todos esses destinos.
 - Voce pode ajustar os destinos manualmente depois; eles nao disparam novas copias. Sair do titulo sem altera-lo preserva os ajustes manuais.
 - Nao preenche nada ao abrir a janela nem clica em **Salvar**. Revise os valores e salve normalmente.
 
@@ -35,3 +35,9 @@ O cenário local reproduz os componentes `wa-text-input` com Shadow DOM observad
 Consulte [docs/README.md](docs/README.md) para uso, instalação, implementação, testes e limites da validação atual.
 
 Testes da preferência: `node tests/preferences.test.cjs` (7 casos).
+
+## Correção de foco — 1.1.1
+
+Os títulos em espanhol e inglês recebem no máximo 11 caracteres para evitar completar o limite de 12 observado no Configurador. O título português digitado não é modificado pela extensão; descrições e Help recebem seu texto, respeitando os respectivos limites.
+
+A cópia aguarda o processamento do Tab/change original e notifica os destinos com input de substituição de texto. Não dispara change artificial em cada destino. Atualize a extensão e reabra o WebApp após concluir/cancelar a edição atual. A preferência Sim/Não é preservada.

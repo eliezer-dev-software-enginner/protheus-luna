@@ -48,12 +48,14 @@ customElements.define('wa-multi-get', class extends HTMLElement {
 const root = document.querySelector('wa-tab-page');
 const names = ['X3_TITSPA', 'X3_TITENG', 'X3_DESCRIC', 'X3_DESCSPA', 'X3_DESCENG', 'X3_HELP'];
 const field = name => root.querySelector(`[name="M->${name}"]`).shadowRoot.querySelector('input, textarea');
-const put = (name, value, event = 'change') => {
+const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+const put = async (name, value, event = 'change') => {
   const input = field(name);
   input.value = value;
   input.dispatchEvent(new Event(event, {bubbles:true, composed:true}));
+  await settle();
 };
-document.querySelector('#run').addEventListener('click', () => {
+document.querySelector('#run').addEventListener('click', async () => {
   const results = [];
   const check = (message, condition) => {
     if (!condition) throw new Error(message);
@@ -62,39 +64,71 @@ document.querySelector('#run').addEventListener('click', () => {
   const allEqual = value => names.every(name => field(name).value === value);
   try {
     check('abrir não altera os campos', allEqual(''));
-    put('X3_TITULO', 'Responsável');
+    let forcedNavigation = 0;
+    const storedValues = new Map();
+    const targetInputs = names.map(field);
+    const onInput = event => {
+      storedValues.set(event.currentTarget, event.currentTarget.value);
+      const limit = Number(event.currentTarget.getRootNode().host.getAttribute('maxlength'));
+      if (limit && event.currentTarget.value.length >= limit && event.inputType !== 'insertReplacementText') {
+        onChange(event);
+      }
+    };
+    const onChange = event => {
+      forcedNavigation++;
+      const next = targetInputs[(targetInputs.indexOf(event.currentTarget) + 1) % targetInputs.length];
+      next.focus();
+      next.value = '';
+    };
+    for (const input of targetInputs) {
+      input.addEventListener('input', onInput);
+      input.addEventListener('change', onChange);
+    }
+    field('X3_TITULO').focus();
+    field('X3_TITULO').setSelectionRange(2, 2);
+    await put('X3_TITULO', 'ResponsávelX');
+    check('cópia não dispara navegação/limpeza dos destinos', forcedNavigation === 0);
+    check('foco continua no título durante o preenchimento', root.querySelector('[name="M->X3_TITULO"]').shadowRoot.activeElement === field('X3_TITULO'));
+    check('títulos copiados ficam em 11 caracteres e descrições mantêm texto completo', targetInputs.every((input, index) => storedValues.get(input) === (index < 2 ? 'Responsável' : 'ResponsávelX')));
+    for (const input of targetInputs) {
+      input.removeEventListener('input', onInput);
+      input.removeEventListener('change', onChange);
+    }
+    await put('X3_TITULO', 'Responsável');
     check('título português preenche TODOS os seis destinos, incluindo Help', allEqual('Responsável'));
-    put('X3_DESCRIC', 'Descrição manual');
+    await put('X3_DESCRIC', 'Descrição manual');
     check('descrição portuguesa não é gatilho', field('X3_DESCSPA').value === 'Responsável' && field('X3_HELP').value === 'Responsável');
-    put('X3_TITSPA', 'Manual');
+    await put('X3_TITSPA', 'Manual');
     field('X3_TITULO').focus();
     field('X3_TITSPA').focus();
+    await settle();
     check('sair sem editar preserva ajustes manuais', field('X3_TITSPA').value === 'Manual' && field('X3_DESCRIC').value === 'Descrição manual');
     field('X3_TITULO').focus();
-    put('X3_TITULO', 'Patrimônio', 'input');
+    await put('X3_TITULO', 'Patrimônio', 'input');
     field('X3_TITSPA').focus();
+    await settle();
     check('Tab/focusout replica para todos', allEqual('Patrimônio'));
-    put('X3_TITULO', '');
+    await put('X3_TITULO', '');
     check('apagar o título limpa todos os destinos', allEqual(''));
-    put('X3_TITULO', '123456789012345678901234567890');
-    check('limites dos títulos e descrições respeitados', field('X3_TITSPA').value === '123456789012' && field('X3_DESCSPA').value === '1234567890123456789012345' && field('X3_HELP').value === '123456789012345678901234567890');
+    await put('X3_TITULO', '123456789012345678901234567890');
+    check('limites dos títulos e descrições respeitados', field('X3_TITSPA').value === '12345678901' && field('X3_DESCSPA').value === '1234567890123456789012345' && field('X3_HELP').value === '123456789012345678901234567890');
     root.setAttribute('caption','Opções');
-    put('X3_TITULO', 'Outra aba');
-    check('outras abas ignoradas', field('X3_TITSPA').value === '123456789012');
+    await put('X3_TITULO', 'Outra aba');
+    check('outras abas ignoradas', field('X3_TITSPA').value === '12345678901');
     root.setAttribute('caption','Informações');
     field('X3_DESCENG').disabled = true;
-    put('X3_TITULO', 'Desabilitado');
-    check('destino desabilitado impede cópia parcial', field('X3_TITSPA').value === '123456789012');
+    await put('X3_TITULO', 'Desabilitado');
+    check('destino desabilitado impede cópia parcial', field('X3_TITSPA').value === '12345678901');
     field('X3_DESCENG').disabled = false;
     const replacement = root.querySelector('[name="M->X3_DESCENG"]').cloneNode();
     root.querySelector('[name="M->X3_DESCENG"]').replaceWith(replacement);
-    put('X3_TITULO', 'Recriado');
+    await put('X3_TITULO', 'Recriado');
     check('componentes recriados dinamicamente funcionam', allEqual('Recriado'));
     root.closest('wa-dialog').setAttribute('title', 'Outro cadastro');
-    put('X3_TITULO', 'Fora do campo');
+    await put('X3_TITULO', 'Fora do campo');
     check('outros formulários ignorados', allEqual('Recriado'));
     root.closest('wa-dialog').setAttribute('title', 'Novo Campo');
-    put('X3_TITULO', 'Responsável');
+    await put('X3_TITULO', 'Responsável');
     check('inclusão Novo Campo também funciona', allEqual('Responsável'));
     document.querySelector('#result').textContent = results.join('\n') + `\n${results.length} testes aprovados.`;
   } catch(error) {

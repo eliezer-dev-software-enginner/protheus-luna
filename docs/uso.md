@@ -34,7 +34,7 @@ No editor de campos do Configurador, abra a aba **Informações**. Preencha **T�
 | Desc. Inglês | `M->X3_DESCENG` |
 | Help | `M->X3_HELP` |
 
-A origem é `M->X3_TITULO`. Cada destino respeita seu limite de caracteres. Apagar ou alterar o título atualiza os seis destinos, substituindo o conteúdo anterior. Espaços finais são removidos antes da cópia.
+A origem é `M->X3_TITULO`. Os títulos em espanhol e inglês são limitados a 11 caracteres, sem completar o limite de 12 do Configurador. Descrições e Help respeitam seus próprios limites; o título português digitado não é modificado. Apagar ou alterar o título atualiza os seis destinos, substituindo o conteúdo anterior. Espaços finais são removidos antes da cópia.
 
 Você pode editar os destinos individualmente depois. Eles não acionam cópias. Entrar e sair do título sem mudar seu valor preserva esses ajustes. Abrir a janela não provoca preenchimento.
 

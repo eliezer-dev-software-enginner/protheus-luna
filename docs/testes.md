@@ -43,3 +43,9 @@ Execute `node tests/preferences.test.cjs`. Os sete casos verificam: Sim por padr
 Resultado em 27/10/2026: 7 testes de preferência e os 12 de preenchimento aprovados. A prévia em `http://127.0.0.1:8765/tests/popup-preview.html` usa o HTML e o script reais do painel com armazenamento simulado em localStorage, somente para teste. Foi verificado visualmente Sim inicial, mudança para Não, restauração após recarregar e retorno a Sim.
 
 O usuário confirmou que o preenchimento original funciona no WebApp real. Após atualizar a extensão instalada para 1.1.0, conferir a checkbox real, fechar e reabrir o painel com Não, verificar que os destinos não mudam ao editar o título, voltar para Sim e confirmar uma nova cópia. A prévia local não substitui essa validação da API no navegador interno.
+
+## Regressão de foco e limite — 1.1.1
+
+O cenário local agora simula componentes que avançam o foco e limpam o próximo campo quando recebem change ou entrada convencional no limite. Foram adicionadas verificações de ausência desse avanço durante a cópia, preservação do foco e atualização dos seis valores (títulos com 11 caracteres, descrições com o texto completo da origem).
+
+Resultado: 15 testes de preenchimento e 7 testes de preferência aprovados. Essa simulação cobre o risco dos eventos sintéticos, mas não confirma o comportamento exato do componente TOTVS. O WebApp estava na tela de parâmetros iniciais durante a correção; falta repetir o caso do usuário na extensão instalada, com título português de 12 caracteres e Tab, verificando os valores também após salvar quando desejado.

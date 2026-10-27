@@ -20,11 +20,11 @@ A origem precisa ser um `wa-text-input` com `name="M->X3_TITULO"`, dentro de `wa
 ## Eventos e valores
 
 1. `focusin`, capturado no documento, registra o valor inicial da origem em um WeakMap.
-2. `change` ou `focusout` verifica se esse valor mudou.
+2. `change` ou `focusout` agenda a cópia para o próximo frame, após o processamento da interação original; eventos repetidos são agrupados.
 3. `composedPath()` encontra o host do componente através do Shadow DOM.
 4. A origem e os seis destinos são verificados antes de iniciar: precisam estar disponíveis, visíveis e editáveis.
-5. O setter nativo de input ou textarea atualiza cada valor, limitado pelo `maxlength` do host quando presente.
-6. Eventos `input` e `change`, com propagação entre Shadow DOM e documento, notificam os componentes.
+5. O setter nativo de input ou textarea atualiza cada valor, limitado pelo `maxlength` do host quando presente; os dois títulos copiados têm teto adicional de 11 caracteres.
+6. Um `InputEvent` de tipo `insertReplacementText`, com propagação entre Shadow DOM e documento, notifica cada componente. Não é emitido `change` artificial nos destinos para evitar interferência na navegação.
 7. Uma trava evita recursão durante a cópia, e o WeakMap evita repetições sem mudança do título.
 
 Os destinos são localizados a cada evento, permitindo componentes recriados dinamicamente. Não há polling nem observador permanente de mutações.

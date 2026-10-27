@@ -8,6 +8,7 @@
   ];
   const lastCopied = new WeakMap();
   let copying = false;
+  let pendingCopy = null;
   let enabled = false;
   let settingsVersion = 0;
   const storage = globalThis.chrome?.storage;
@@ -60,14 +61,16 @@
       for (let index = 0; index < inputs.length; index++) {
         const input = inputs[index];
         const limit = Number(targets[index].getAttribute('maxlength'));
-        const next = limit > 0 ? value.slice(0, limit) : value;
+        const titleLimit = index < 2 ? Math.min(limit > 0 ? limit : 11, 11) : limit;
+        const next = titleLimit > 0 ? value.slice(0, titleLimit) : value;
         if (input.value.trimEnd() === next) continue;
         const prototype = input.localName === 'textarea'
           ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
         const setter = Object.getOwnPropertyDescriptor(prototype, 'value').set;
         setter.call(input, next);
-        input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-        input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+        input.dispatchEvent(new InputEvent('input', {
+          bubbles: true, composed: true, inputType: 'insertReplacementText', data: null
+        }));
       }
       lastCopied.set(host, value);
     } finally {
@@ -81,6 +84,18 @@
     const input = host?.shadowRoot?.querySelector('input');
     if (input) lastCopied.set(host, input.value.trimEnd());
   }, true);
-  document.addEventListener('change', copyInformation, true);
-  document.addEventListener('focusout', copyInformation, true);
+  function scheduleCopy(event) {
+    if (!enabled || copying) return;
+    const host = event.composedPath().find(element =>
+      element.localName === 'wa-text-input' && element.getAttribute('name') === sourceName);
+    if (!host) return;
+    if (pendingCopy !== null) cancelAnimationFrame(pendingCopy);
+    pendingCopy = requestAnimationFrame(() => {
+      pendingCopy = null;
+      if (host.isConnected) copyInformation({ composedPath: () => [host] });
+    });
+  }
+
+  document.addEventListener('change', scheduleCopy, true);
+  document.addEventListener('focusout', scheduleCopy, true);
 })();
