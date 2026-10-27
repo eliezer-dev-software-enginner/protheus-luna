@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>protheus-luna — prévia local do painel</title>
+<link rel="stylesheet" href="../popup.css">
+<p>Prévia local. Preferência simulada somente nesta origem.</p>
+<script>
+const listeners = [];
+window.chrome = {storage: {
+  local: {
+    get: async defaults => ({...defaults, ...JSON.parse(localStorage.getItem('luna-preview') || '{}')}),
+    set: async values => {
+      localStorage.setItem('luna-preview', JSON.stringify(values));
+      const changes = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, {newValue:value}]));
+      listeners.forEach(listener => listener(changes, 'local'));
+    }
+  },
+  onChanged: {addListener: listener => listeners.push(listener)}
+}};
+fetch('../popup.html').then(response => response.text()).then(html => {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  document.body.appendChild(doc.querySelector('main'));
+  const script = document.createElement('script');
+  script.src = '../popup.js';
+  document.body.appendChild(script);
+});
+</script>
+</html>

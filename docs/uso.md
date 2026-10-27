@@ -10,6 +10,17 @@
 
 Após alterar a extensão, use **Recarregar** na página de extensões e reabra o WebApp.
 
+## Preferência persistida
+
+Clique no ícone da protheus-luna para abrir o painel. A checkbox pergunta **Preencher descrições automaticamente em “Informações” no Configurador?**:
+
+- Marcada: **Sim**, padrão quando não há escolha salva.
+- Desmarcada: **Não**, automação desativada.
+
+A escolha é salva automaticamente no armazenamento local da extensão e restaurada ao abrir o painel ou o navegador. Vale para todas as abas desse perfil. A mudança chega às abas do WebApp já carregadas, sem recarregar a página. Ativar ou desativar não altera os textos existentes; ao reativar, é preciso modificar o título português para disparar uma nova cópia.
+
+Na atualização da versão anterior para 1.1.0, recarregue a extensão e reabra o WebApp para carregar os novos arquivos. Pode haver uma solicitação de autorização da permissão de armazenamento.
+
 ## Gatilho e resultado
 
 No editor de campos do Configurador, abra a aba **Informações**. Preencha **Tít. Português** e saia com Tab ou clique. O texto será copiado, sem tradução, para:
@@ -31,6 +42,7 @@ A extensão não clica em **Salvar**. Revise e confirme a edição normalmente.
 
 ## Se não preencher
 
+- Confirme que a checkbox está marcada como Sim.
 - Confirme que a extensão está ativa e que o WebApp foi reaberto após a instalação.
 - Verifique se está na aba Informações de uma janela de inclusão ou edição de campo.
 - Altere o título português e saia dele.

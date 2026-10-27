@@ -5,10 +5,11 @@
 | Arquivo | Responsabilidade |
 | --- | --- |
 | `manifest.json` | Manifest V3, domínio autorizado e carregamento automático do script. |
+| `popup.html`, `popup.css`, `popup.js` | Painel acessível com checkbox, leitura e gravação da preferência. |
 | `content.js` | Identificação do formulário e cópia dos valores. |
 | `tests/configurador.html` | Reprodução local dos componentes e suíte de testes. |
 
-Não há dependências, etapa de build, background worker, popup, armazenamento ou chamadas de rede próprias. Os eventos de edição podem ser tratados pelo WebApp conforme seu funcionamento normal.
+Não há dependências, etapa de build, background worker ou chamadas de rede próprias. O popup usa `chrome.storage.local` e a permissão `storage` para guardar apenas a preferência booleana `autoFillEnabled`. Os eventos de edição podem ser tratados pelo WebApp conforme seu funcionamento normal.
 
 ## Identificação do formulário
 
@@ -33,3 +34,9 @@ Os destinos são localizados a cada evento, permitindo componentes recriados din
 Os testes locais comprovam a manipulação de inputs e eventos nos componentes reproduzidos. Ainda é necessário confirmar na instalação real que o WebApp reconhece e persiste todos os destinos ao salvar. A extensão não realiza salvamento nem contém uma integração com o servidor Protheus.
 
 A cópia não é uma transação: a verificação inicial impede iniciar com destinos indisponíveis, mas o WebApp pode reagir aos eventos e alterar o formulário durante o processo.
+
+## Preferência (versão 1.1.0)
+
+Sem valor salvo, autoFillEnabled vale true. O content script aguarda a leitura inicial antes de copiar e escuta chrome.storage.onChanged para aplicar alterações na mesma sessão e em outras abas. Uma revisão local impede que uma leitura inicial atrasada sobrescreva uma mudança mais recente. Em falha de leitura, a automação permanece desativada nessa página.
+
+O painel bloqueia a checkbox durante leitura/gravação. Ao salvar, apresenta Sim/Não; se a gravação falha, restaura o valor anterior e informa o erro. Em falha de leitura, permanece bloqueado e pede reabertura. No teste HTML fora de uma extensão, content.js mantém a automação ativa quando a API de armazenamento não existe.

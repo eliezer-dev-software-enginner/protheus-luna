@@ -35,3 +35,11 @@ Resultado observado: **12 testes aprovados**. O manifesto foi lido como JSON e o
 Após instalar a extensão, validar inclusão e edição de campo: preencher o título, sair com Tab, conferir todos os destinos, ajustar um destino manualmente e confirmar que retornar ao título sem alterá-lo preserva o ajuste. Revisar antes de salvar e, quando o salvamento for desejado pelo usuário, reabrir o campo para confirmar persistência.
 
 A sessão utilizada na implementação foi somente inspecionada; não houve salvamento de campo no Configurador.
+
+## Preferências da versão 1.1.0
+
+Execute `node tests/preferences.test.cjs`. Os sete casos verificam: Sim por padrão; Não salvo e restaurado ao reabrir; ativação/desativação em content script já carregado; página nova respeitando Não; falha de escrita mantendo o valor anterior; falha de leitura desativando a automação; leitura inicial atrasada sem perder a mudança mais recente.
+
+Resultado em 27/10/2026: 7 testes de preferência e os 12 de preenchimento aprovados. A prévia em `http://127.0.0.1:8765/tests/popup-preview.html` usa o HTML e o script reais do painel com armazenamento simulado em localStorage, somente para teste. Foi verificado visualmente Sim inicial, mudança para Não, restauração após recarregar e retorno a Sim.
+
+O usuário confirmou que o preenchimento original funciona no WebApp real. Após atualizar a extensão instalada para 1.1.0, conferir a checkbox real, fechar e reabrir o painel com Não, verificar que os destinos não mudam ao editar o título, voltar para Sim e confirmar uma nova cópia. A prévia local não substitui essa validação da API no navegador interno.

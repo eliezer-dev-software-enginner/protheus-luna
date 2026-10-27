@@ -4,4 +4,4 @@
 - [Implementação](implementacao.md): arquivos, seletores, Shadow DOM, eventos e limites.
 - [Testes](testes.md): reprodução, casos cobertos e validações pendentes.
 
-Estado em 27/10/2026: extensão criada e 12 testes locais aprovados. A estrutura dos campos foi inspecionada no Configurador aberto, mas a extensão ainda precisa ser instalada e validada no WebApp real.
+Estado em 27/10/2026: o usuário confirmou o preenchimento da versão inicial no WebApp real. A versão 1.1.0 adiciona checkbox persistida, com Sim por padrão. Passaram 12 testes locais de preenchimento e 7 de preferências; a opção foi conferida em prévia local. A nova preferência ainda precisa ser conferida na extensão instalada.

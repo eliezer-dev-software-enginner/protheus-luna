@@ -15,7 +15,15 @@ Extensão para Chrome/Edge que replica textos na aba **Informações** do editor
 4. Selecione esta pasta: `/home/eliezer/Desktop/dev/dev/totvs/protheus/extensoes/protheus-luna`.
 5. Reabra o WebApp depois de concluir ou cancelar a edição atual, para carregar a extensão.
 
-A extensão está limitada ao WebApp de `dgbtecnologia219060.protheus.cloudtotvs.com.br`, incluindo sua porta 10753. Não usa servidor externo, armazenamento, credenciais ou permissões de navegação. Os eventos de edição seguem o tratamento normal do WebApp.
+A extensão está limitada ao WebApp de `dgbtecnologia219060.protheus.cloudtotvs.com.br`, incluindo sua porta 10753. Usa somente armazenamento local da extensão para lembrar a opção de preenchimento. Não usa servidor externo, credenciais ou permissões de navegação. Os eventos de edição seguem o tratamento normal do WebApp.
+
+## Ativar ou desativar
+
+Clique no ícone da extensão para abrir o painel. A checkbox **Preencher descrições automaticamente em “Informações” no Configurador?** vem marcada (**Sim**) por padrão. Desmarque para **Não**.
+
+A escolha é salva automaticamente neste navegador e vale para as abas do WebApp. A mudança é aplicada nas páginas já carregadas; não altera os textos existentes nem preenche campos ao reativar. A próxima alteração de Tít. Português segue a opção escolhida.
+
+Para atualizar uma instalação anterior, recarregue a extensão e reabra o WebApp depois de concluir ou cancelar a edição atual. A versão 1.1.0 acrescenta a permissão `storage` para guardar somente essa preferência.
 
 ## Teste
 
@@ -25,3 +33,5 @@ O cenário local reproduz os componentes `wa-text-input` com Shadow DOM observad
 ## Documentação
 
 Consulte [docs/README.md](docs/README.md) para uso, instalação, implementação, testes e limites da validação atual.
+
+Testes da preferência: `node tests/preferences.test.cjs` (7 casos).

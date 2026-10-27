@@ -8,6 +8,24 @@
   ];
   const lastCopied = new WeakMap();
   let copying = false;
+  let enabled = false;
+  let settingsVersion = 0;
+  const storage = globalThis.chrome?.storage;
+
+  if (storage?.local) {
+    storage.onChanged.addListener((changes, area) => {
+      if (area === 'local' && changes.autoFillEnabled) {
+        settingsVersion++;
+        enabled = changes.autoFillEnabled.newValue !== false;
+      }
+    });
+    const initialVersion = settingsVersion;
+    storage.local.get({ autoFillEnabled: true }).then(settings => {
+      if (settingsVersion === initialVersion) enabled = settings.autoFillEnabled !== false;
+    }).catch(error => console.warn('protheus-luna: nao foi possivel ler a preferencia.', error));
+  } else {
+    enabled = true;
+  }
 
   function visible(element) {
     return element && element.getClientRects().length > 0 &&
@@ -15,7 +33,7 @@
   }
 
   function copyInformation(event) {
-    if (copying) return;
+    if (!enabled || copying) return;
     const host = event.composedPath().find(element =>
       element.localName === 'wa-text-input' && element.getAttribute('name') === sourceName);
     if (!host || !visible(host)) return;

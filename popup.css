@@ -1,0 +1,9 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #202538; }
+body { margin: 0; width: 340px; background: #fafaff; }
+main { padding: 22px; }
+h1 { margin: 0 0 20px; font-size: 19px; color: #51409a; }
+.option { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-size: 14px; line-height: 1.5; }
+input { margin: 4px 0 0; width: 18px; height: 18px; flex: 0 0 auto; accent-color: #6550b5; }
+input:focus-visible { outline: 2px solid #6550b5; outline-offset: 3px; }
+#status { margin: 16px 0; font-size: 13px; font-weight: 600; }
+.hint { margin: 0; border-top: 1px solid #e1dfec; padding-top: 14px; color: #606579; font-size: 12px; line-height: 1.6; }
