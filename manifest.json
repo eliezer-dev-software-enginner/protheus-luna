@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "protheus-luna",
+  "version": "1.0.0",
+  "description": "Preenche títulos, descrições e Help a partir de Tít. Português no Configurador TOTVS.",
+  "content_scripts": [
+    {
+      "matches": ["https://dgbtecnologia219060.protheus.cloudtotvs.com.br/webapp/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+(() => {
+  'use strict';
+
+  const sourceName = 'M->X3_TITULO';
+  const targetNames = [
+    'M->X3_TITSPA', 'M->X3_TITENG',
+    'M->X3_DESCRIC', 'M->X3_DESCSPA', 'M->X3_DESCENG', 'M->X3_HELP'
+  ];
+  const lastCopied = new WeakMap();
+  let copying = false;
+
+  function visible(element) {
+    return element && element.getClientRects().length > 0 &&
+      getComputedStyle(element).visibility !== 'hidden';
+  }
+
+  function copyInformation(event) {
+    if (copying) return;
+    const host = event.composedPath().find(element =>
+      element.localName === 'wa-text-input' && element.getAttribute('name') === sourceName);
+    if (!host || !visible(host)) return;
+
+    const page = host.closest('wa-tab-page');
+    const dialog = host.closest('wa-dialog');
+    const caption = (page?.getAttribute('caption') || '').replace(/<[^>]*>/g, '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    if (caption !== 'informacoes' || !dialog ||
+        !/\bcampo\b/i.test(dialog.getAttribute('title') || '')) return;
+
+    const source = host.shadowRoot?.querySelector('input');
+    if (!source || source.disabled || source.readOnly) return;
+    const value = source.value.trimEnd();
+    const targets = targetNames.map(name =>
+      page.querySelector(`[name="${name}"]`));
+    if (targets.some(target => !visible(target))) return;
+    const inputs = targets.map(target => target.shadowRoot?.querySelector('input, textarea'));
+    if (inputs.some(input => !input || input.disabled || input.readOnly)) return;
+    if (lastCopied.get(host) === value) return;
+
+    copying = true;
+    try {
+      for (let index = 0; index < inputs.length; index++) {
+        const input = inputs[index];
+        const limit = Number(targets[index].getAttribute('maxlength'));
+        const next = limit > 0 ? value.slice(0, limit) : value;
+        if (input.value.trimEnd() === next) continue;
+        const prototype = input.localName === 'textarea'
+          ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+        const setter = Object.getOwnPropertyDescriptor(prototype, 'value').set;
+        setter.call(input, next);
+        input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+      }
+      lastCopied.set(host, value);
+    } finally {
+      copying = false;
+    }
+  }
+
+  document.addEventListener('focusin', event => {
+    const host = event.composedPath().find(element =>
+      element.localName === 'wa-text-input' && element.getAttribute('name') === sourceName);
+    const input = host?.shadowRoot?.querySelector('input');
+    if (input) lastCopied.set(host, input.value.trimEnd());
+  }, true);
+  document.addEventListener('change', copyInformation, true);
+  document.addEventListener('focusout', copyInformation, true);
+})();

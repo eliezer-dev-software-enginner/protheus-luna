@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>protheus-luna — teste do Configurador</title>
+<style>
+body { font: 16px system-ui; margin: 32px; background: #f6f7fb; color: #172039; }
+main { max-width: 760px; background: white; padding: 24px; border-radius: 12px; }
+wa-dialog, wa-tab-page { display: block; }
+label { display: block; margin: 12px 0; }
+wa-text-input, wa-multi-get { display: inline-block; width: 300px; }
+label span { display: inline-block; width: 170px; }
+button { padding: 10px 16px; }
+pre { white-space: pre-wrap; }
+</style>
+<main>
+<h1>protheus-luna</h1>
+<p>Teste local com Shadow DOM; sem conexão ao TOTVS.</p>
+<wa-dialog title="Editar Campo - ZA4_RESP">
+<wa-tab-page caption="&lt;u&gt;I&lt;/u&gt;nformações">
+<label><span>Tít. Português</span><wa-text-input name="M->X3_TITULO" maxlength="12"></wa-text-input></label>
+<label><span>Tít. Espanhol</span><wa-text-input name="M->X3_TITSPA" maxlength="12"></wa-text-input></label>
+<label><span>Tít. Inglês</span><wa-text-input name="M->X3_TITENG" maxlength="12"></wa-text-input></label>
+<label><span>Desc. Português</span><wa-text-input name="M->X3_DESCRIC" maxlength="25"></wa-text-input></label>
+<label><span>Desc. Espanhol</span><wa-text-input name="M->X3_DESCSPA" maxlength="25"></wa-text-input></label>
+<label><span>Desc. Inglês</span><wa-text-input name="M->X3_DESCENG" maxlength="25"></wa-text-input></label>
+<label><span>Help</span><wa-multi-get name="M->X3_HELP"></wa-multi-get></label>
+</wa-tab-page>
+</wa-dialog>
+<button id="run">Executar testes</button>
+<pre id="result">Pronto para testar.</pre>
+</main>
+<script>
+customElements.define('wa-text-input', class extends HTMLElement {
+  connectedCallback() {
+    if (this.shadowRoot) return;
+    this.attachShadow({mode:'open'}).innerHTML = '<input type="text">';
+    this.shadowRoot.querySelector('input').setAttribute('aria-label', this.getAttribute('name'));
+  }
+});
+customElements.define('wa-multi-get', class extends HTMLElement {
+  connectedCallback() {
+    this.attachShadow({mode:'open'}).innerHTML = '<textarea aria-label="M->X3_HELP"></textarea>';
+  }
+});
+</script>
+<script src="../content.js"></script>
+<script>
+const root = document.querySelector('wa-tab-page');
+const names = ['X3_TITSPA', 'X3_TITENG', 'X3_DESCRIC', 'X3_DESCSPA', 'X3_DESCENG', 'X3_HELP'];
+const field = name => root.querySelector(`[name="M->${name}"]`).shadowRoot.querySelector('input, textarea');
+const put = (name, value, event = 'change') => {
+  const input = field(name);
+  input.value = value;
+  input.dispatchEvent(new Event(event, {bubbles:true, composed:true}));
+};
+document.querySelector('#run').addEventListener('click', () => {
+  const results = [];
+  const check = (message, condition) => {
+    if (!condition) throw new Error(message);
+    results.push('OK — ' + message);
+  };
+  const allEqual = value => names.every(name => field(name).value === value);
+  try {
+    check('abrir não altera os campos', allEqual(''));
+    put('X3_TITULO', 'Responsável');
+    check('título português preenche TODOS os seis destinos, incluindo Help', allEqual('Responsável'));
+    put('X3_DESCRIC', 'Descrição manual');
+    check('descrição portuguesa não é gatilho', field('X3_DESCSPA').value === 'Responsável' && field('X3_HELP').value === 'Responsável');
+    put('X3_TITSPA', 'Manual');
+    field('X3_TITULO').focus();
+    field('X3_TITSPA').focus();
+    check('sair sem editar preserva ajustes manuais', field('X3_TITSPA').value === 'Manual' && field('X3_DESCRIC').value === 'Descrição manual');
+    field('X3_TITULO').focus();
+    put('X3_TITULO', 'Patrimônio', 'input');
+    field('X3_TITSPA').focus();
+    check('Tab/focusout replica para todos', allEqual('Patrimônio'));
+    put('X3_TITULO', '');
+    check('apagar o título limpa todos os destinos', allEqual(''));
+    put('X3_TITULO', '123456789012345678901234567890');
+    check('limites dos títulos e descrições respeitados', field('X3_TITSPA').value === '123456789012' && field('X3_DESCSPA').value === '1234567890123456789012345' && field('X3_HELP').value === '123456789012345678901234567890');
+    root.setAttribute('caption','Opções');
+    put('X3_TITULO', 'Outra aba');
+    check('outras abas ignoradas', field('X3_TITSPA').value === '123456789012');
+    root.setAttribute('caption','Informações');
+    field('X3_DESCENG').disabled = true;
+    put('X3_TITULO', 'Desabilitado');
+    check('destino desabilitado impede cópia parcial', field('X3_TITSPA').value === '123456789012');
+    field('X3_DESCENG').disabled = false;
+    const replacement = root.querySelector('[name="M->X3_DESCENG"]').cloneNode();
+    root.querySelector('[name="M->X3_DESCENG"]').replaceWith(replacement);
+    put('X3_TITULO', 'Recriado');
+    check('componentes recriados dinamicamente funcionam', allEqual('Recriado'));
+    root.closest('wa-dialog').setAttribute('title', 'Outro cadastro');
+    put('X3_TITULO', 'Fora do campo');
+    check('outros formulários ignorados', allEqual('Recriado'));
+    root.closest('wa-dialog').setAttribute('title', 'Novo Campo');
+    put('X3_TITULO', 'Responsável');
+    check('inclusão Novo Campo também funciona', allEqual('Responsável'));
+    document.querySelector('#result').textContent = results.join('\n') + `\n${results.length} testes aprovados.`;
+  } catch(error) {
+    document.querySelector('#result').textContent = results.join('\n') + '\nFALHOU — ' + error.message;
+  }
+});
+</script>
+</html>

@@ -1,0 +1,37 @@
+# Testes
+
+## Reproduzir
+
+Na raiz da extensão:
+
+```bash
+node --check content.js
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Abra `http://127.0.0.1:8765/tests/configurador.html` e clique em **Executar testes**. O resultado esperado é **12 testes aprovados**. Encerre o servidor com Ctrl+C.
+
+A página carrega `content.js` diretamente e simula os componentes com Shadow DOM aberto. Ela não requer instalar a extensão e não se conecta ao TOTVS. Para repetir a suíte, recarregue a página antes de executá-la novamente.
+
+## Casos verificados em 27/10/2026
+
+1. Abrir o formulário não altera os valores.
+2. Tít. Português preenche os seis destinos, incluindo Help.
+3. Desc. Português não é gatilho.
+4. Sair do título sem alterar preserva ajustes manuais.
+5. Alteração seguida de saída do campo replica os valores.
+6. Apagar o título limpa os destinos.
+7. Limites dos títulos e descrições são respeitados.
+8. Outras abas são ignoradas.
+9. Destino desabilitado impede iniciar uma cópia parcial.
+10. Componentes recriados dinamicamente continuam funcionando.
+11. Outros formulários são ignorados.
+12. A janela Novo Campo também é reconhecida.
+
+Resultado observado: **12 testes aprovados**. O manifesto foi lido como JSON e o JavaScript passou na checagem de sintaxe.
+
+## Validação pendente no WebApp real
+
+Após instalar a extensão, validar inclusão e edição de campo: preencher o título, sair com Tab, conferir todos os destinos, ajustar um destino manualmente e confirmar que retornar ao título sem alterá-lo preserva o ajuste. Revisar antes de salvar e, quando o salvamento for desejado pelo usuário, reabrir o campo para confirmar persistência.
+
+A sessão utilizada na implementação foi somente inspecionada; não houve salvamento de campo no Configurador.
