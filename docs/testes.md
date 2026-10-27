@@ -55,3 +55,7 @@ Resultado: 15 testes de preenchimento e 7 testes de preferência aprovados. Essa
 23 testes de preenchimento aprovados e 7 de preferências aprovados. Os oito casos novos cobrem: interceptação antes do corte; preservação de Situação do patrimônio nas descrições e Help; três títulos com 11 caracteres; ordem de escrita das descrições/Help antes dos títulos; foco mantido; Tab sem reaplicar o título curto; Help com texto maior que 25 e descrições limitadas; colagem parcial respeitando seleção.
 
 A preferência Não também é verificada bloqueando o tratamento de paste. A reprodução é local com componentes simulados; repetir o caso no WebApp instalado continua necessário. Não houve gravação no Configurador real durante essa validação.
+
+## Distinção importante: teste local e Tab real
+
+Conforme relato do usuário em 27/10/2026, o Tab do Configurador substitui o conteúdo do campo seguinte. O teste local de saída do título prova apenas que a extensão não recopia o título truncado às descrições; não reproduz integralmente a navegação e substituição do WebApp. Para o caso real, verificar os valores completos antes de Tab e depois de Tab, identificando quem os altera. Ver [decisão sobre o Tab](decisoes.md).

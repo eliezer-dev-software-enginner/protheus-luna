@@ -57,3 +57,9 @@ Com Sim ativado, cole o texto original no título português. A colagem é inter
 O tratamento respeita a seleção atual: substituir todo o título ou inserir um trecho no cursor produz o texto completo correspondente antes de encurtar os títulos. Com Não, a extensão não intercepta a colagem.
 
 Após atualizar, recarregue a extensão e reabra o WebApp sem descartar edições pendentes. Cole novamente o original; texto que já havia sido perdido não é recuperável pela extensão.
+
+## Atenção ao Tab no Configurador
+
+O usuário confirmou que, no fluxo deste ambiente, Tab avança e substitui o conteúdo do próximo input. Não use Tab como etapa necessária para concluir o preenchimento automático: prefira colar o texto completo em Tít. Português e conferir os valores imediatamente. A colagem é processada antes de sair do campo.
+
+A extensão evita reaplicar o título curto após a colagem, mas isso não garante que o WebApp preserve os campos ao navegar. Consulte [o registro do comportamento](decisoes.md) para os limites da validação e os listeners que ainda existem para texto digitado.

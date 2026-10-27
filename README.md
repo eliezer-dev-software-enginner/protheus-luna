@@ -49,3 +49,7 @@ Com a opção Sim, cole o texto completo em **Tít. Português**. A extensão l�
 Exemplo: `Situação do patrimônio` fica inteiro nas descrições e no Help; os títulos ficam `Situação do`. Sair com Tab após a colagem não reaplica o título curto às descrições. As descrições respeitam seu maxlength (25 no formulário inspecionado); o Help mantém o texto completo quando não há limite declarado.
 
 Isso preserva texto **colado**. Texto já cortado pelo WebApp antes da atualização não pode ser recuperado: cole o original novamente. Ao digitar normalmente, a extensão só dispõe do conteúdo que o título português aceita.
+
+## Tab no Configurador
+
+No ambiente relatado pelo usuário, Tab avança e substitui o conteúdo do próximo input. O fluxo recomendado é concluir o preenchimento na própria colagem, sem depender de Tab. O teste local não garante que a navegação do WebApp preserve os valores. Consulte [docs/decisoes.md](docs/decisoes.md).
