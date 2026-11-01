@@ -9,6 +9,19 @@
 <body>
   <main>
     <h1>protheus-luna</h1>
+    <section class="login" aria-labelledby="login-title">
+      <h2 id="login-title">Login</h2>
+      <label for="usuario">Usuário / Email</label>
+      <input type="text" id="usuario" autocomplete="username">
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" autocomplete="current-password">
+      <div class="login-actions">
+        <button type="button" id="btnSalvar">Salvar credenciais</button>
+        <button type="button" id="btnLogar">Logar</button>
+      </div>
+      <p id="login-status" role="status" aria-live="polite"></p>
+    </section>
+    <h2>Configurador</h2>
     <label class="option" for="auto-fill">
       <input id="auto-fill" type="checkbox" checked disabled>
       <span>Preencher descrições automaticamente em “Informações” no Configurador?</span>
@@ -17,5 +30,6 @@
     <p class="hint">Ao alterar “Tít. Português” e sair do campo, preenche os outros títulos, as descrições e o Help.</p>
   </main>
   <script src="popup.js"></script>
+  <script src="login.js"></script>
 </body>
 </html>

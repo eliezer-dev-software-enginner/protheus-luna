@@ -1,6 +1,6 @@
 # protheus-luna
 
-Extensão para Chrome/Edge que replica textos na aba **Informações** do editor de campos do Configurador TOTVS.
+Extensão para Chrome/Edge com login assistido e que replica textos na aba **Informações** do editor de campos do Configurador TOTVS.
 
 - O gatilho e **Tít. Português**. Ao colar, o texto completo é capturado antes do corte e as descrições/Help são preenchidos primeiro. Ao preencher e sair com Tab ou clique, copia o texto para **Tít. Espanhol**, **Tít. Inglês**, **Desc. Português**, **Desc. Espanhol**, **Desc. Inglês** e **Help**.
 - Copia o mesmo texto, sem traducao, limitando os títulos copiados a 11 caracteres e respeitando o limite dos demais campos. Alterar ou apagar o titulo portugues atualiza todos esses destinos.
@@ -15,7 +15,7 @@ Extensão para Chrome/Edge que replica textos na aba **Informações** do editor
 4. Selecione esta pasta: `/home/eliezer/Desktop/dev/dev/totvs/protheus/extensoes/protheus-luna`.
 5. Reabra o WebApp depois de concluir ou cancelar a edição atual, para carregar a extensão.
 
-A extensão está limitada ao WebApp de `dgbtecnologia219060.protheus.cloudtotvs.com.br`, incluindo sua porta 10753. Usa somente armazenamento local da extensão para lembrar a opção de preenchimento. Não usa servidor externo, credenciais ou permissões de navegação. Os eventos de edição seguem o tratamento normal do WebApp.
+A extensão está limitada ao WebApp de `dgbtecnologia219060.protheus.cloudtotvs.com.br`, incluindo sua porta 10753. Usa armazenamento local da extensão para lembrar a opção de preenchimento e as credenciais que você decidir salvar. O login usa activeTab e scripting para atuar na aba ativa e nos frames acessíveis; o preenchimento automático do Configurador continua limitado ao WebApp indicado. Os eventos de edição seguem o tratamento normal do WebApp.
 
 ## Ativar ou desativar
 
@@ -53,3 +53,13 @@ Isso preserva texto **colado**. Texto já cortado pelo WebApp antes da atualiza�
 ## Tab no Configurador
 
 No ambiente relatado pelo usuário, Tab avança e substitui o conteúdo do próximo input. O fluxo recomendado é concluir o preenchimento na própria colagem, sem depender de Tab. O teste local não garante que a navegação do WebApp preserve os valores. Consulte [docs/decisoes.md](docs/decisoes.md).
+
+## Login integrado — versão 1.2.0
+
+O antigo login-auto agora faz parte deste painel. Abra a página de login, informe usuário e senha e clique em **Logar**. O script aguarda os campos e o botão de entrada, preenche e envia um único clique. Confira o resultado no portal. Não executa login ao abrir o popup nem altera a preferência do Configurador.
+
+**Salvar credenciais** é opcional: guarda usuário e senha no armazenamento local da extensão (sem criptografia adicional). Para apagar os valores salvos, deixe os dois campos vazios e clique nesse botão. **Logar** não salva credenciais automaticamente.
+
+Dados de outra extensão não são migrados automaticamente: informe novamente as credenciais no painel da protheus-luna. Desative/remova a antiga login-auto no gerenciador do navegador; excluir sua pasta não remove uma instalação já carregada. Recarregue a protheus-luna para aplicar a atualização e suas permissões de aba ativa/injeção.
+
+Testes locais: `node tests/login.test.cjs` e `node tests/preferences.test.cjs`.

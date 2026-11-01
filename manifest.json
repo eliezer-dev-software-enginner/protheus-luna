@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "protheus-luna",
-  "version": "1.1.2",
-  "description": "Preenche títulos, descrições e Help a partir de Tít. Português no Configurador TOTVS.",
+  "version": "1.2.0",
+  "description": "Login assistido no WebApp e preenchimento de títulos, descrições e Help no Configurador TOTVS.",
   "content_scripts": [
     {
       "matches": [
@@ -15,7 +15,9 @@
     }
   ],
   "permissions": [
-    "storage"
+    "storage",
+    "activeTab",
+    "scripting"
   ],
   "action": {
     "default_title": "protheus-luna",

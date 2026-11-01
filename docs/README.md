@@ -10,3 +10,5 @@ Estado em 27/10/2026: o usuário confirmou o preenchimento da versão inicial no
 A correção 1.1.1 limita os títulos copiados a 11 caracteres e evita confirmar cada destino com change artificial. Sua validação no WebApp real está pendente.
 
 A versão 1.1.2 preserva o texto da colagem antes do corte do título, preenche descrições e Help primeiro e limita os três títulos a 11 caracteres.
+
+- [Login integrado](login.md): migração do login-auto, uso, armazenamento e testes.

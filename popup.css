@@ -7,3 +7,13 @@ input { margin: 4px 0 0; width: 18px; height: 18px; flex: 0 0 auto; accent-color
 input:focus-visible { outline: 2px solid #6550b5; outline-offset: 3px; }
 #status { margin: 16px 0; font-size: 13px; font-weight: 600; }
 .hint { margin: 0; border-top: 1px solid #e1dfec; padding-top: 14px; color: #606579; font-size: 12px; line-height: 1.6; }
+
+h2 { font-size: 15px; margin: 0 0 12px; }
+.login { border-bottom: 1px solid #e1dfec; padding-bottom: 16px; margin-bottom: 18px; }
+.login label { display: block; font-size: 13px; margin-top: 10px; }
+.login input { box-sizing: border-box; width: 100%; height: 36px; padding: 8px; border: 1px solid #d3cfe0; border-radius: 6px; }
+.login-actions { display: flex; gap: 8px; margin-top: 12px; }
+.login button { flex: 1; padding: 9px; cursor: pointer; border: 1px solid #d3cfe0; border-radius: 6px; background: #efedf8; }
+.login #btnLogar { background: #6550b5; color: white; }
+.login button:disabled { opacity: .6; cursor: wait; }
+#login-status { font-size: 12px; line-height: 1.4; margin-bottom: 0; }
