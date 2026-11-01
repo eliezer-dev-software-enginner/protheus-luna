@@ -17,3 +17,8 @@ h2 { font-size: 15px; margin: 0 0 12px; }
 .login #btnLogar { background: #6550b5; color: white; }
 .login button:disabled { opacity: .6; cursor: wait; }
 #login-status { font-size: 12px; line-height: 1.4; margin-bottom: 0; }
+
+.login-privacy { margin: 0 0 12px; color: #606579; font-size: 12px; line-height: 1.5; }
+.debug-tip { padding: 12px; margin-bottom: 14px; border: 1px solid #d6cef3; border-left: 4px solid #6550b5; border-radius: 10px; background: #efebfb; color: #46377a; font-size: 12px; line-height: 1.5; }
+.debug-tip strong, .debug-tip span { display: block; }
+.debug-tip strong { margin-bottom: 4px; }
