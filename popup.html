@@ -9,6 +9,12 @@
 <body>
   <main>
     <h1>protheus-luna</h1>
+    <section class="campo" aria-labelledby="campo-title">
+      <h2 id="campo-title">Ir para um campo</h2>
+      <p>Busque pelo título que aparece na tela, inclusive em outras abas e nas colunas da grade. Atalho no Protheus: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</p>
+      <button type="button" id="btnIrParaCampo">Buscar campo na tela</button>
+      <p id="campo-status" role="status" aria-live="polite"></p>
+    </section>
     <section class="login" aria-labelledby="login-title">
       <h2 id="login-title">Login</h2>
       <p class="login-privacy">A extensão não coleta seus dados nem envia credenciais a serviços próprios. Usuário e senha são usados apenas no formulário da página ativa e só ficam salvos neste navegador se você clicar em “Salvar credenciais”.</p>
@@ -36,5 +42,6 @@
   </main>
   <script src="popup.js"></script>
   <script src="login.js"></script>
+  <script src="ir-para-campo.js"></script>
 </body>
 </html>

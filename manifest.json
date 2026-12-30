@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "protheus-luna",
-  "version": "1.2.0",
-  "description": "Login assistido no WebApp e preenchimento de títulos, descrições e Help no Configurador TOTVS.",
+  "version": "1.3.0",
+  "description": "Login assistido, busca de campos na tela do Protheus e preenchimento de títulos, descrições e Help no Configurador TOTVS.",
   "content_scripts": [
     {
       "matches": [
@@ -10,6 +10,16 @@
       ],
       "js": [
         "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://dgbtecnologia219060.protheus.cloudtotvs.com.br/webapp/*",
+        "https://hughes212466.protheus.cloudtotvs.com.br/webapp/*"
+      ],
+      "js": [
+        "navegar.js"
       ],
       "run_at": "document_idle"
     }
