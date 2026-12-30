@@ -20,5 +20,5 @@ Inspeção em 30/12/2026, Documento de Entrada - CLASSIFICAR, WebApp 10.2.5:
 
 ## Validação
 
-- No Protheus da Hughes: 599 campos e colunas listados; navegação até Centro Custo (grade principal), Peso Liquido, CSLL01 (grade de Duplicatas), Cond. Pagto e Mun. Destino do Transporte. O script foi executado na página pelo navegador interno, não como extensão instalada.
+- No Protheus da Hughes: 599 campos e colunas listados; navegação até Centro Custo (grade principal), Peso Liquido, CSLL01 (grade de Duplicatas), Cond. Pagto e Mun. Destino do Transporte. O script foi executado na página pelo navegador interno, não como extensão instalada. O usuário também usou a busca nessa tela e confirmou o funcionamento.
 - Falta conferir: extensão carregada no Chrome/Edge, outras rotinas (MVC, cadastros) e o atalho com o foco dentro de um `wa-webview`.
