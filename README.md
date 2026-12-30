@@ -1,11 +1,23 @@
 # protheus-luna
 
-Extensão para Chrome/Edge com login assistido e que replica textos na aba **Informações** do editor de campos do Configurador TOTVS.
+Extensão para Chrome/Edge com login assistido, busca de campos na tela do Protheus e que replica textos na aba **Informações** do editor de campos do Configurador TOTVS.
 
 - O gatilho e **Tít. Português**. Ao colar, o texto completo é capturado antes do corte e as descrições/Help são preenchidos primeiro. Ao preencher e sair com Tab ou clique, copia o texto para **Tít. Espanhol**, **Tít. Inglês**, **Desc. Português**, **Desc. Espanhol**, **Desc. Inglês** e **Help**.
 - Copia o mesmo texto, sem traducao, limitando os títulos copiados a 11 caracteres e respeitando o limite dos demais campos. Alterar ou apagar o titulo portugues atualiza todos esses destinos.
 - Voce pode ajustar os destinos manualmente depois; eles nao disparam novas copias. Sair do titulo sem altera-lo preserva os ajustes manuais.
 - Nao preenche nada ao abrir a janela nem clica em **Salvar**. Revise os valores e salve normalmente.
+
+## Ir para um campo — versão 1.3.0
+
+Na tela do Protheus, pressione **Ctrl+Shift+F** (ou abra o painel e clique em **Buscar campo na tela**), digite o título do campo e pressione **Enter**. A extensão abre a aba dele, rola até o campo ou a coluna da grade e o destaca por 3 segundos.
+
+- Busca pelo título que aparece na tela, sem diferenciar acentos nem maiúsculas. O nome interno e a aba também servem para filtrar.
+- Entende abreviações: "condição de pagamento" acha **Cond. Pagto** e "valor unitário" acha **Vlr.Unitario**.
+- Alcança a janela que está na frente, com as abas fechadas e todas as colunas das grades.
+- ↑↓ escolhem na lista e Esc fecha. O cursor continua no campo em que estava: clique no campo destacado para editar.
+- Não lê, altera nem salva valores. Trocar de aba equivale a clicar nela.
+
+O atalho funciona nos ambientes DGB e Hughes. Em outro Protheus, use uma vez o botão do painel; o atalho passa a valer naquela página até recarregá-la.
 
 ## Instalar
 
@@ -15,7 +27,7 @@ Extensão para Chrome/Edge com login assistido e que replica textos na aba **Inf
 4. Selecione esta pasta: `/home/eliezer/Desktop/dev/dev/totvs/protheus/extensoes/protheus-luna`.
 5. Reabra o WebApp depois de concluir ou cancelar a edição atual, para carregar a extensão.
 
-A extensão está limitada ao WebApp de `dgbtecnologia219060.protheus.cloudtotvs.com.br`, incluindo sua porta 10753. Usa armazenamento local da extensão para lembrar a opção de preenchimento e as credenciais que você decidir salvar. O login usa activeTab e scripting para atuar na aba ativa e nos frames acessíveis; o preenchimento automático do Configurador continua limitado ao WebApp indicado. Os eventos de edição seguem o tratamento normal do WebApp.
+O preenchimento automático está limitado ao WebApp de `dgbtecnologia219060.protheus.cloudtotvs.com.br`, incluindo sua porta 10753; a busca de campos também carrega em `hughes212466.protheus.cloudtotvs.com.br`. Usa armazenamento local da extensão para lembrar a opção de preenchimento e as credenciais que você decidir salvar. O login usa activeTab e scripting para atuar na aba ativa e nos frames acessíveis; o preenchimento automático do Configurador continua limitado ao WebApp indicado. Os eventos de edição seguem o tratamento normal do WebApp.
 
 ## Ativar ou desativar
 
@@ -63,3 +75,5 @@ O antigo login-auto agora faz parte deste painel. Abra a página de login, infor
 Dados de outra extensão não são migrados automaticamente: informe novamente as credenciais no painel da protheus-luna. Desative/remova a antiga login-auto no gerenciador do navegador; excluir sua pasta não remove uma instalação já carregada. Recarregue a protheus-luna para aplicar a atualização e suas permissões de aba ativa/injeção.
 
 Testes locais: `node tests/login.test.cjs` e `node tests/preferences.test.cjs`.
+
+Busca de campos: `node tests/navegar.test.cjs` e, no servidor local, `http://127.0.0.1:8765/tests/navegar.html`.

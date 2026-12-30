@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Teste: ir para um campo</title>
+<style>
+  body { margin: 0; }
+  wa-dialog { display: block; position: absolute; inset: 0 auto auto 0; width: 700px; height: 400px; overflow: hidden; z-index: 10; }
+  wa-tab-page { display: block; position: absolute; top: 80px; width: 700px; height: 200px; visibility: hidden; }
+  wa-tab-page[active] { visibility: visible; }
+  .painel { position: absolute; inset: 0; overflow: auto; }
+  wa-text-view, wa-text-input { display: block; position: absolute; width: 90px; height: 20px; }
+  wa-tgetdados { display: block; position: absolute; inset: 0; }
+  pre { position: absolute; top: 420px; }
+</style>
+<wa-dialog opened id="janela">
+  <wa-tab-button id="BUTTON-P1">Totais</wa-tab-button><wa-tab-button id="BUTTON-P2">Outros</wa-tab-button>
+  <wa-tab-page id="P1" caption="Totais" active><wa-tgetdados id="grade"></wa-tgetdados></wa-tab-page>
+  <wa-tab-page id="P2" caption="Outros"><div class="painel">
+    <wa-text-view caption="Fornecedor" style="left:10px;top:900px"></wa-text-view>
+    <wa-text-input id="fornecedor" name="M->A2_COD" style="left:110px;top:898px"></wa-text-input>
+    <wa-text-view caption="Observa&ccedil;&atilde;o" style="left:10px;top:930px"></wa-text-view>
+    <wa-text-input id="obs" name="aGets[1]" style="left:10px;top:950px"></wa-text-input>
+    <wa-text-input name="cInterno" disabled style="left:400px;top:10px"></wa-text-input>
+  </div></wa-tab-page>
+  <div style="position:absolute;top:3000px;height:10px;width:10px"></div>
+</wa-dialog>
+<pre id="resultado">executando…</pre>
+<script>
+  const sombra = document.querySelector('#grade').attachShadow({ mode: 'open' });
+  sombra.innerHTML = '<div class="horizontal-scroll" style="overflow:auto;width:700px"><table style="table-layout:fixed;width:20000px"><thead><tr>' +
+    Array.from({ length: 200 }, (_, i) => `<th>Coluna ${i}</th>`).join('') + '</tr></thead></table></div>';
+  document.querySelectorAll('wa-tab-button').forEach(botao => botao.addEventListener('click', () => setTimeout(() => {
+    document.querySelectorAll('wa-tab-page').forEach(aba => aba.toggleAttribute('active', `BUTTON-${aba.id}` === botao.id));
+  }, 150)));
+</script>
+<script src="../navegar.js"></script>
+<script>
+  (async () => {
+    const linhas = [];
+    const confere = (nome, ok) => linhas.push(`${ok ? 'OK' : 'FALHOU'} - ${nome}`);
+    const { listar, buscar, irPara, abrir } = __lunaNavegar;
+    const itens = listar();
+    const janela = document.querySelector('#janela');
+    const dentro = (e, area) => { const a = e.getBoundingClientRect(), b = area.getBoundingClientRect();
+      return a.left >= b.left && a.right <= b.right && a.top >= b.top && a.bottom <= b.bottom; };
+    confere('lista colunas e campos de aba fechada, sem controle interno', itens.length === 202);
+    confere('rotulo a esquerda e nome sem M->', itens.some(i => i.titulo === 'Fornecedor' && i.nome === 'A2_COD'));
+    confere('rotulo acima do campo', itens.some(i => i.titulo === 'Observação' && i.elemento.id === 'obs'));
+    await irPara(buscar(itens, 'coluna 150')[0]);
+    confere('rola a grade ate a coluna', dentro(sombra.querySelectorAll('th')[150], document.querySelector('#grade')));
+    const ida = await irPara(buscar(itens, 'fornecedor')[0]);
+    confere('abre a aba e rola ate o campo', ida.ok && P2.hasAttribute('active') && dentro(fornecedor, P2));
+    confere('nao desloca area sem barra de rolagem', janela.scrollTop === 0 && janela.scrollLeft === 0);
+    const origem = document.body.appendChild(document.createElement('input'));
+    origem.focus();
+    const eventos = [];
+    ['blur', 'focusout'].forEach(tipo => origem.addEventListener(tipo, () => eventos.push(tipo)));
+    abrir();
+    const busca = document.querySelector('[data-luna="busca"]');
+    busca.shadowRoot.querySelector('input').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }));
+    confere('Esc fecha, devolve o foco e nao avisa a saida do campo',
+      !busca.isConnected && document.activeElement === origem && !eventos.length);
+    resultado.textContent = linhas.join('\n');
+  })().catch(erro => { resultado.textContent = `FALHOU - ${erro.stack}`; });
+</script>

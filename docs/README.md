@@ -12,3 +12,4 @@ A correção 1.1.1 limita os títulos copiados a 11 caracteres e evita confirmar
 A versão 1.1.2 preserva o texto da colagem antes do corte do título, preenche descrições e Help primeiro e limita os três títulos a 11 caracteres.
 
 - [Login integrado](login.md): migração do login-auto, uso, armazenamento e testes.
+- [navegar.md](navegar.md): busca de campos na tela, decisões e validação.
